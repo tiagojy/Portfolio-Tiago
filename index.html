@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiago Santos — Estudante de Engenharia de Software</title>
+<meta name="description" content="Portfólio de Tiago Santos, estudante de Engenharia de Software na UPE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- MENU -->
+<header class="topo">
+  <nav class="topo-nav" aria-label="Principal">
+    <a href="#inicio" class="logo">TS.</a>
+    <ul id="menu" class="menu-desktop">
+      <li><a href="#sobre">Sobre mim</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button id="toggle" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <ul id="mobile" class="menu-mobile">
+    <li><a href="#sobre">Sobre mim</a></li>
+    <li><a href="#tecnologias">Tecnologias</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-grid">
+    <div class="hero-texto">
+      <p class="hero-in hero-etiqueta">Estudante de Engenharia de Software · UPE</p>
+      <h1 class="hero-in hero-titulo">Tiago Santos</h1>
+      <p class="hero-in hero-frase">Construindo soluções através da programação e transformando ideias em sistemas.</p>
+      <div class="hero-in hero-botoes">
+        <a href="#projetos" class="botao botao-cheio">Conheça meus projetos</a>
+        <a href="#contato" class="botao botao-contorno">Entre em contato</a>
+      </div>
+    </div>
+    <div class="hero-in hero-foto">
+      <div class="foto-quadro">
+        <img src="assets/foto.jpeg" alt="Foto de Tiago Santos" onerror="this.remove()">
+      </div>
+    </div>
+  </div>
+  <a href="#sobre" aria-label="Rolar para a próxima seção" class="hero-rolar">
+    <svg class="scroll-dot" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="secao">
+  <div class="container reveal">
+    <h2 class="titulo titulo-curto">Um pouco sobre mim</h2>
+    <div class="sobre-texto">
+      <p>Sou estudante de Engenharia de Software na Universidade de Pernambuco. Tenho interesse em entender como as coisas funcionam por dentro e gosto de aprender colocando conhecimentos em prática.</p>
+      <p>Meu foco está no desenvolvimento de software e em bancos de dados. Estudo Java para aprofundar meus conhecimentos em programação e utilizo Python, SQL e tecnologias web na construção dos meus projetos.</p>
+      <p>Também desenvolvo materiais de estudo, uma prática que contribui para organizar meus conhecimentos e explicar melhor aquilo que aprendo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIAS -->
+<section id="tecnologias" class="secao">
+  <div class="container reveal">
+    <h2 class="titulo">Ferramentas que utilizo</h2>
+    <ul id="techs" class="techs-grid"></ul>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" class="secao">
+  <div class="container reveal">
+    <h2 class="titulo">O que venho construindo</h2>
+    <div id="projects" class="projetos-grid"></div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section id="trajetoria" class="secao">
+  <div class="container reveal">
+    <h2 class="titulo titulo-colado">Minha trajetória</h2>
+    <p class="subtitulo">Formação &amp; desenvolvimento</p>
+    <ol id="timeline" class="linha-tempo"></ol>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="secao">
+  <div class="container reveal">
+    <h2 class="titulo">Vamos nos conectar?</h2>
+    <h3 class="subtitulo">Interessado em novas oportunidades e no compartilhamento de conhecimentos em tecnologia</h3>
+    <ul id="contacts" class="contatos-grid"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-inner">
+    <p>© <span id="year"></span> Tiago Santos. Todos os direitos reservados</p>
+
+    <ul id="footlinks" class="rodape-links"></ul>
+
+    <a href="#inicio" class="voltar-topo">↑ Voltar ao topo</a>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

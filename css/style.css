@@ -1,0 +1,779 @@
+/* ==========================================================================
+   ESTILOS DO PORTFÓLIO — CSS puro
+   Todo o visual do site está neste arquivo.
+
+   Índice
+   1. Cores e fontes (variáveis)
+   2. Reset e base
+   3. Menu superior
+   4. Início (hero)
+   5. Seções, títulos e container
+   6. Sobre mim
+   7. Tecnologias
+   8. Projetos
+   9. Trajetória (linha do tempo)
+   10. Contato
+   11. Rodapé
+   12. Botões
+   13. Animações
+   14. Telas maiores (responsivo)
+   15. Redução de movimento
+   ========================================================================== */
+
+
+/* 1. CORES E FONTES (VARIÁVEIS)
+   Para trocar uma cor do site inteiro, mude só aqui.
+   Os valores "-rgb" servem para criar versões transparentes da mesma cor.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --grafite: #20242C;        /* fundo principal */
+  --gelo: #F1F5F9;          /* textos principais */
+  --azul: #8DA9C4;          /* destaques */
+  --cinza: #64748B;         /* textos secundários */
+  --card: #2A2F39;          /* fundo dos cards */
+
+  --grafite-rgb: 32, 36, 44;
+  --gelo-rgb: 241, 245, 249;
+  --azul-rgb: 141, 169, 196;
+
+  --fonte-titulo: "Bricolage Grotesque", sans-serif;
+  --fonte-texto: "IBM Plex Sans", sans-serif;
+}
+
+
+/* 2. RESET E BASE
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+}
+
+html {
+  scroll-behavior: smooth;   /* rolagem suave ao clicar nos links do menu */
+  scroll-padding-top: 5rem;  /* evita que o menu fixo cubra o título da seção */
+}
+
+body {
+  background: var(--grafite);
+  color: var(--gelo);
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Contorno visível ao navegar pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/* 3. MENU SUPERIOR
+   Fixo no topo, com fundo translúcido.
+   -------------------------------------------------------------------------- */
+
+.topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(var(--grafite-rgb), 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.topo-nav {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--azul);
+}
+
+/* Menu do computador (escondido no celular) */
+.menu-desktop {
+  display: none;
+  gap: 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgba(var(--gelo-rgb), 0.8);
+}
+
+.menu-desktop a,
+.rodape-links a {
+  transition: color 0.15s ease;
+}
+
+.menu-desktop a:hover,
+.rodape-links a:hover {
+  color: var(--azul);
+}
+
+/* Botão do menu do celular */
+.menu-botao {
+  padding: 0.5rem;
+  color: var(--gelo);
+}
+
+/* Lista do menu do celular (o main.js adiciona .aberto para mostrar) */
+.menu-mobile {
+  display: none;
+  padding: 0 1.25rem 1rem;
+  background: var(--grafite);
+  color: rgba(var(--gelo-rgb), 0.9);
+}
+
+.menu-mobile.aberto {
+  display: block;
+}
+
+.menu-mobile li + li {
+  margin-top: 0.25rem;
+}
+
+.menu-mobile a {
+  display: block;
+  padding: 0.5rem 0;
+}
+
+
+/* 4. INÍCIO (HERO)
+   No celular a foto aparece em cima e o texto embaixo.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 4rem;
+}
+
+.hero-grid {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-texto {
+  order: 2;
+}
+
+.hero-etiqueta {
+  margin-bottom: 0.75rem;
+  color: var(--azul);
+}
+
+.hero-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.hero-frase {
+  margin-top: 1.5rem;
+  max-width: 28rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: rgba(var(--gelo-rgb), 0.75);
+}
+
+.hero-botoes {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-foto {
+  order: 1;
+  justify-self: start;
+}
+
+.foto-quadro {
+  width: 10rem;
+  height: 10rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+}
+
+.foto-quadro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Setinha de rolagem (só aparece em telas maiores que o celular) */
+.hero-rolar {
+  display: none;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--cinza);
+}
+
+
+/* 5. SEÇÕES, TÍTULOS E CONTAINER
+   -------------------------------------------------------------------------- */
+
+.secao {
+  padding: 5rem 0;
+}
+
+.container {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.titulo {
+  margin-bottom: 2rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.titulo-curto {
+  margin-bottom: 1.5rem;
+}
+
+.titulo-colado {
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+
+/* 6. SOBRE MIM
+   -------------------------------------------------------------------------- */
+
+.sobre-texto {
+  max-width: 42rem;
+  line-height: 1.625;
+  color: rgba(var(--gelo-rgb), 0.8);
+}
+
+.sobre-texto p + p {
+  margin-top: 1rem;
+}
+
+
+/* 7. TECNOLOGIAS
+   Os cards são criados pelo main.js a partir do data.js.
+   -------------------------------------------------------------------------- */
+
+.techs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.tech-card {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: rgba(var(--gelo-rgb), 0.9);
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+}
+
+
+/* 8. PROJETOS
+   Os cards são criados pelo main.js a partir do data.js.
+   -------------------------------------------------------------------------- */
+
+.projetos-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.projeto:hover {
+  transform: scale(1.02);
+  border-color: var(--azul);
+}
+
+.projeto-imagem {
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+}
+
+.projeto-corpo {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.projeto-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.projeto-nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.projeto-status {
+  flex-shrink: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--azul);
+  border: 1px solid rgba(var(--azul-rgb), 0.4);
+  border-radius: 9999px;
+}
+
+.projeto-descricao {
+  color: rgba(var(--gelo-rgb), 0.75);
+}
+
+.projeto-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.projeto-tags li {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--cinza);
+  background: var(--grafite);
+  border-radius: 0.5rem;
+}
+
+.projeto-botoes {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+
+/* 9. TRAJETÓRIA (LINHA DO TEMPO)
+   -------------------------------------------------------------------------- */
+
+.linha-tempo {
+  position: relative;
+  max-width: 42rem;
+}
+
+/* Linha vertical que liga os pontos */
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #3a4150;
+}
+
+.etapa {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.etapa + .etapa {
+  margin-top: 2rem;
+}
+
+.etapa-ponto {
+  position: absolute;
+  left: 0;
+  top: 0.375rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--grafite);
+  border: 2px solid var(--azul);
+  border-radius: 50%;
+}
+
+.etapa-etiqueta {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.etapa-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.etapa-texto {
+  margin-top: 0.25rem;
+  color: rgba(var(--gelo-rgb), 0.7);
+}
+
+
+/* 10. CONTATO
+   -------------------------------------------------------------------------- */
+
+.contatos-grid {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.contato-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contato-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--azul);
+}
+
+.contato-icone {
+  color: var(--azul);
+}
+
+
+/* 11. RODAPÉ
+   -------------------------------------------------------------------------- */
+
+.rodape {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rodape-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--cinza);
+}
+
+.rodape-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* Link "Voltar ao topo": discreto, igual aos links do rodapé */
+.voltar-topo {
+  align-self: flex-start;
+  transition: color 0.15s ease;
+}
+
+.voltar-topo:hover {
+  color: var(--azul);
+}
+
+
+/* 12. BOTÕES
+   .botao é a base; .botao-cheio e .botao-contorno definem as cores.
+   -------------------------------------------------------------------------- */
+
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao-cheio {
+  font-weight: 500;
+  color: var(--grafite);
+  background: var(--azul);
+}
+
+.botao-cheio:hover {
+  background: var(--gelo);
+}
+
+.botao-contorno {
+  color: var(--azul);
+  border: 1px solid rgba(var(--azul-rgb), 0.6);
+}
+
+.botao-contorno:hover {
+  background: rgba(var(--azul-rgb), 0.1);
+}
+
+.botao-pequeno {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+
+/* 13. ANIMAÇÕES
+   -------------------------------------------------------------------------- */
+
+/* Entrada do início: cada elemento sobe e aparece, um depois do outro */
+.hero-in {
+  animation: heroIn 0.8s ease both;
+}
+
+.hero-in:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero-in:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.hero-in:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.hero-in:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Aparecer ao rolar: .reveal começa escondido; o main.js adiciona .in */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Setinha de rolagem balançando */
+.scroll-dot {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+
+/* 14. TELAS MAIORES (RESPONSIVO)
+   Celular é o padrão; os blocos abaixo ajustam para telas maiores.
+   -------------------------------------------------------------------------- */
+
+/* A partir de 640px (celular grande / tablet pequeno) */
+@media (min-width: 640px) {
+  .hero-titulo {
+    font-size: 3.75rem;
+    line-height: 1.02;
+  }
+
+  .foto-quadro {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .hero-rolar {
+    display: block;
+  }
+
+  .titulo {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .techs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contatos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rodape-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Empurra os links e o "Voltar ao topo" para a direita */
+  .rodape-links {
+    margin-left: auto;
+  }
+
+  .voltar-topo {
+    margin-left: 2.5rem;
+  }
+}
+
+/* A partir de 768px (tablet e computador) */
+@media (min-width: 768px) {
+  .menu-desktop {
+    display: flex;
+  }
+
+  .menu-botao,
+  .menu-mobile,
+  .menu-mobile.aberto {
+    display: none;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hero-texto {
+    order: 1;
+  }
+
+  .hero-foto {
+    order: 2;
+    justify-self: end;
+  }
+
+  .hero-titulo {
+    font-size: 4.5rem;
+    line-height: 1.02;
+  }
+
+  .foto-quadro {
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .techs-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .projetos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* 15. REDUÇÃO DE MOVIMENTO
+   Quem configurou o aparelho para menos animação vê o site sem movimento.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
