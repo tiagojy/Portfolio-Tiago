@@ -1,9 +1,9 @@
 /* ============ CONTEÚDO — edite este arquivo para atualizar o site ============ */
 const LINKS = {
-  github:    "https://github.com/tiagojy",    
-  linkedin:  "https://www.linkedin.com/in/tiagodossantospereira/", 
-  instagram: "https://www.instagram.com/_tiago.jy_/", 
-  email:     "mailto:seu-email@exemplo.com"           
+  github:    "https://github.com/tiagojy",
+  linkedin:  "https://www.linkedin.com/in/tiagodossantospereira/",
+  instagram: "https://www.instagram.com/_tiago.jy_/",
+  email:     "mailto:seu-email@exemplo.com"
 };
 
 const TECHS = ["☕ Java", "🐍 Python", "🐬 MySQL", "🌐 HTML", "🎨 CSS", "🌿 Git", "🐙 GitHub"];

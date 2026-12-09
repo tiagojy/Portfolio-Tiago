@@ -193,9 +193,10 @@ h3 {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 5rem 0 4rem;
+  padding: 5rem 0 3rem;
 }
 
 .hero-grid {
@@ -277,7 +278,7 @@ h3 {
    -------------------------------------------------------------------------- */
 
 .secao {
-  padding: 5rem 0;
+  padding: 4.5rem 0;
 }
 
 .container {
@@ -287,7 +288,7 @@ h3 {
 }
 
 .titulo {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.875rem;
@@ -364,7 +365,7 @@ h3 {
 }
 
 .projeto:hover {
-  transform: scale(1.02);
+  transform: translateY(-3px);
   border-color: var(--azul);
 }
 
@@ -386,6 +387,7 @@ h3 {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
@@ -747,7 +749,7 @@ h3 {
   }
 
   .techs-grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .projetos-grid {

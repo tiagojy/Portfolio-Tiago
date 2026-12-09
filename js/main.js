@@ -55,5 +55,15 @@ toggle.addEventListener('click', () => {
 mobile.addEventListener('click', e => { if (e.target.tagName === 'A') { mobile.classList.remove('aberto'); toggle.setAttribute('aria-expanded', false); } });
 
 /* aparecer ao rolar */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  // Fallback: sem IntersectionObserver, o conteúdo continua visível.
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
