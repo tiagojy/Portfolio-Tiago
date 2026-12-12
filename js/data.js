@@ -17,10 +17,22 @@ const PROJECTS = [
     github: "",   // link do repositório público
     demo: "",     // link da demonstração, se existir
     imagem: ""    // ex.: "assets/reforco.png"
+  },
+
+  {
+    nome: "Tabuada Clara — Estudo e Prática de Multiplicação",
+    descricao: "Aplicação web educativa para estudar e praticar a tabuada, com exercícios configuráveis, correção automática e acompanhamento de desempenho, funcionando em computadores e celulares.",
+    tecnologias: ["React","TypeScript","Vite", "Tailwind CSS"],
+    status: "Em desenvolvimento",
+    github: "",   // link do repositório público
+    demo: "https://tiagojy.github.io/sistema-tabuada/",     // link da demonstração, se existir
+    imagem: ""    // ex.: "assets/reforco.png"
   }
 
   // Para adicionar outro projeto, copie o bloco acima, separe com vírgula e preencha.
 ];
+
+
 
 const TRAJETORIA = [
   { etiqueta: "Graduação", titulo: "Ingresso na Universidade de Pernambuco", texto: "Início da graduação em Engenharia de Software e construção da base em desenvolvimento de sistemas." },
